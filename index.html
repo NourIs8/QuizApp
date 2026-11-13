@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An accessible multilingual web-development learning platform for students.">
+    <meta name="theme-color" content="#f4f7f6">
+    <title>Web Learning Quizzes</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+    <header class="app-header">
+        <div>
+            <h1 data-i18n="title">Web Learning Quizzes</h1>
+            <p data-i18n="tagline">Accessible practice for the next generation of web developers.</p>
+        </div>
+        <div class="preferences" data-i18n-aria-label="displayPreferences" aria-label="Display preferences">
+            <label for="language-select" data-i18n="language">Language</label>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="ar">العربية</option>
+            </select>
+            <button id="theme-toggle" class="btn btn-quiet" type="button" aria-pressed="false" data-i18n="darkMode">Dark mode</button>
+            <label for="text-size" data-i18n="textSize">Text size</label>
+            <input id="text-size" type="range" min="90" max="125" step="5" value="100" aria-label="Text size">
+        </div>
+    </header>
+
+    <main id="main-content" class="app-main">
+        <section id="auth-card" class="card auth-card" aria-labelledby="auth-title">
+            <h2 id="auth-title" data-i18n="signIn">Sign in</h2>
+            <p id="auth-intro" data-i18n="accountIntro">Create an account to save progress and practice on any device.</p>
+            <div class="auth-tabs" role="group" data-i18n-aria-label="accountAction" aria-label="Account action">
+                <button id="show-login-btn" class="btn btn-secondary" type="button" data-i18n="signIn">Sign in</button>
+                <button id="show-register-btn" class="btn btn-quiet" type="button" data-i18n="createAccount">Create account</button>
+            </div>
+            <form id="auth-form" class="stack-form">
+                <label id="username-label" for="username-input" class="hidden" data-i18n="username">Username</label>
+                <input id="username-input" name="username" autocomplete="username" minlength="3" maxlength="40" class="hidden">
+                <label for="email-input" data-i18n="email">Email</label>
+                <input id="email-input" name="email" type="email" autocomplete="email" maxlength="254" required>
+                <label for="password-input" data-i18n="password">Password</label>
+                <input id="password-input" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="72" required>
+                <button id="auth-submit-btn" class="btn btn-primary" type="submit" data-i18n="signIn">Sign in</button>
+            </form>
+            <p id="auth-message" class="notice hidden" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="learning-area" class="hidden" data-i18n-aria-label="dashboard" aria-label="Learning dashboard">
+            <div class="account-bar">
+                <p id="welcome-user" aria-live="polite"></p>
+                <div class="account-actions">
+                    <button id="admin-open-btn" class="btn btn-quiet hidden" type="button" data-i18n="create">Create</button>
+                    <button id="logout-btn" class="btn btn-secondary" type="button" data-i18n="signOut">Sign out</button>
+                </div>
+            </div>
+
+            <section id="admin-dashboard-card" class="card hidden" aria-labelledby="admin-dashboard-title">
+                <h2 id="admin-dashboard-title" data-i18n="adminDashboard">Admin dashboard</h2>
+                <div class="admin-metrics-grid">
+                    <article class="admin-metric-card metric-users">
+                        <span class="admin-metric-label" data-i18n="adminUsers">Registered learners</span>
+                        <strong id="admin-stat-learners">0</strong>
+                    </article>
+                    <article class="admin-metric-card metric-most-tested">
+                        <span class="admin-metric-label" data-i18n="adminMostTestedLanguage">Most tested language</span>
+                        <strong id="admin-stat-top-language">—</strong>
+                        <span id="admin-stat-top-attempts" class="admin-metric-detail" data-i18n="noAttemptsYet">No quiz attempts yet</span>
+                    </article>
+                    <article class="admin-metric-card metric-topics">
+                        <span class="admin-metric-label" data-i18n="adminTopics">Quiz languages</span>
+                        <strong id="admin-stat-topics">0</strong>
+                    </article>
+                </div>
+                <div class="admin-dashboard-panels">
+                    <section class="admin-dashboard-panel" aria-labelledby="admin-usage-title">
+                        <h3 id="admin-usage-title" data-i18n="adminQuizUsage">Languages being tested</h3>
+                        <ul id="admin-language-stats" class="language-stat-list"></ul>
+                    </section>
+                    <section class="admin-dashboard-panel" aria-labelledby="admin-feedback-title">
+                        <h3 id="admin-feedback-title" data-i18n="userFeedback">Learner feedback</h3>
+                        <ul id="feedback-list" class="feedback-list"></ul>
+                    </section>
+                </div>
+            </section>
+
+            <section id="dashboard-card" class="card" aria-labelledby="dashboard-title">
+                <h2 id="dashboard-title" data-i18n="dashboard">Your learning dashboard</h2>
+                <div class="stats-grid">
+                    <article class="stat-card"><strong id="stat-attempts">0</strong><span data-i18n="attempts">Quiz attempts</span></article>
+                    <article class="stat-card"><strong id="stat-average">0%</strong><span data-i18n="average">Average score</span></article>
+                    <article class="stat-card"><strong id="stat-topics">0</strong><span data-i18n="topicsCompleted">Topics practiced</span></article>
+                    <article class="stat-card"><strong id="stat-due">0</strong><span data-i18n="dueReviews">Reviews due</span></article>
+                </div>
+                <h3 data-i18n="recentActivity">Recent activity</h3>
+                <ul id="recent-attempts" class="recent-list"></ul>
+            </section>
+
+            <p id="global-message" class="notice hidden" role="status" aria-live="polite"></p>
+
+            <section id="quiz-list-section" class="card" aria-labelledby="quiz-list-title">
+                <h2 id="quiz-list-title" tabindex="-1" data-i18n="topics">Topics</h2>
+                <div id="quiz-list" class="quiz-choices" aria-live="polite"></div>
+                <p id="quiz-list-message" class="notice hidden" role="status"></p>
+            </section>
+
+            <section id="quiz-screen" class="card hidden" aria-labelledby="question-text">
+                <div class="progress-container" role="progressbar" data-i18n-aria-label="quizProgressLabel" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="quiz-header-info">
+                    <span id="quiz-title"></span>
+                    <span id="question-counter"></span>
+                    <span id="score-live"></span>
+                </div>
+                <h2 id="question-text" class="question-text" tabindex="-1"></h2>
+                <div id="options-container" class="options-grid" role="group" aria-labelledby="question-text"></div>
+                <form id="answer-form" class="answer-form hidden">
+                    <label for="answer-input" data-i18n="yourAnswer">Your answer</label>
+                    <input id="answer-input" name="answer" type="text" autocomplete="off" maxlength="500" required>
+                    <button id="submit-answer-btn" class="btn btn-primary" type="submit" data-i18n="checkAnswer">Check answer</button>
+                </form>
+                <div id="feedback" class="feedback hidden" role="status" aria-live="assertive" tabindex="-1"></div>
+                <button id="next-btn" class="btn btn-secondary hidden" type="button" data-i18n="nextQuestion">Next question</button>
+            </section>
+
+            <section id="result-screen" class="card hidden" aria-labelledby="result-title">
+                <h2 id="result-title" tabindex="-1" data-i18n="finalResult">Final result</h2>
+                <div class="score-circle" data-i18n-aria-label="finalResult" aria-label="Final score">
+                    <span id="final-score">0</span>
+                    <span class="total-score">/ <span id="total-score">0</span></span>
+                </div>
+                <p id="result-message" class="result-message" role="status" aria-live="polite"></p>
+                <section class="review-section" aria-labelledby="review-title">
+                    <h3 id="review-title" data-i18n="reviewTitle">Questions to review</h3>
+                    <div id="review-container"></div>
+                </section>
+                <button id="back-to-topics-btn" class="btn btn-primary" type="button" data-i18n="backToTopics">Back to topics</button>
+            </section>
+
+            <section id="admin-card" class="card hidden" aria-labelledby="admin-title">
+                <div class="section-heading">
+                    <h2 id="admin-title" data-i18n="admin">Admin</h2>
+                    <button id="admin-close-btn" class="btn btn-quiet" type="button" data-i18n="close">Close</button>
+                </div>
+                <p data-i18n="adminIntro">Create topics and manage translated questions without editing source files.</p>
+                <button id="add-language-btn" class="btn btn-primary" type="button" data-i18n="addLanguage">Add a new language</button>
+                <dialog id="language-dialog" class="language-dialog" aria-labelledby="language-dialog-title">
+                    <div class="section-heading">
+                        <h2 id="language-dialog-title" data-i18n="newLanguageQuiz">Create a new language quiz</h2>
+                        <button id="close-language-dialog-btn" class="btn btn-quiet" type="button" data-i18n="close">Close</button>
+                    </div>
+                    <form id="language-form" class="stack-form">
+                        <label for="language-name" data-i18n="languageName">Language name</label>
+                        <input id="language-name" name="name" maxlength="160" required>
+                        <div id="language-questions" class="language-questions"></div>
+                        <div class="admin-form-actions">
+                            <button id="add-language-question-btn" class="btn btn-quiet" type="button" data-i18n="addAnotherQuestion">Add another question</button>
+                            <button id="save-language-btn" class="btn btn-primary" type="submit" data-i18n="saveLanguage">Save language and questions</button>
+                        </div>
+                    </form>
+                </dialog>
+                <template id="language-question-template">
+                    <fieldset class="language-question">
+                        <legend data-i18n="question">Question</legend>
+                        <div class="section-heading">
+                            <button class="btn btn-quiet danger remove-language-question-btn" type="button" data-i18n="removeQuestion">Remove question</button>
+                        </div>
+                        <label data-field="prompt-en-label" data-i18n="questionEnglish">Question (English)</label>
+                        <textarea data-field="prompt-en" rows="2" required></textarea>
+                        <label data-field="prompt-fr-label" data-i18n="questionFrench">Question (French)</label>
+                        <textarea data-field="prompt-fr" rows="2" required></textarea>
+                        <label data-field="prompt-ar-label" data-i18n="questionArabic">Question (Arabic)</label>
+                        <textarea data-field="prompt-ar" rows="2" dir="rtl" required></textarea>
+                        <label data-field="options-en-label" data-i18n="optionsEnglish">Options (English, one per line)</label>
+                        <textarea data-field="options-en" rows="3" required></textarea>
+                        <label data-field="options-fr-label" data-i18n="optionsFrench">Options (French, one per line)</label>
+                        <textarea data-field="options-fr" rows="3" required></textarea>
+                        <label data-field="options-ar-label" data-i18n="optionsArabic">Options (Arabic, one per line)</label>
+                        <textarea data-field="options-ar" rows="3" dir="rtl" required></textarea>
+                        <label data-field="answer-index-label" data-i18n="correctOption">Correct option number (starting at 1)</label>
+                        <input data-field="answer-index" type="number" min="1" max="4" value="1" required>
+                        <label data-field="difficulty-label" data-i18n="difficulty">Difficulty</label>
+                        <select data-field="difficulty">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                        <label data-field="explanation-en-label" data-i18n="explanationEnglish">Explanation (English)</label>
+                        <textarea data-field="explanation-en" rows="2" required></textarea>
+                        <label data-field="explanation-fr-label" data-i18n="explanationFrench">Explanation (French)</label>
+                        <textarea data-field="explanation-fr" rows="2" required></textarea>
+                        <label data-field="explanation-ar-label" data-i18n="explanationArabic">Explanation (Arabic)</label>
+                        <textarea data-field="explanation-ar" rows="2" dir="rtl" required></textarea>
+                    </fieldset>
+                </template>
+                <details class="admin-details">
+                    <summary data-i18n="createTopic">Create a topic</summary>
+                    <form id="topic-form" class="stack-form">
+                        <label for="topic-slug" data-i18n="topicId">Topic ID (lowercase, use hyphens)</label>
+                        <input id="topic-slug" name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" required>
+                        <label for="topic-title-en">Title (English)</label><input id="topic-title-en" required>
+                        <label for="topic-title-fr">Titre (français)</label><input id="topic-title-fr" required>
+                        <label for="topic-title-ar">العنوان (العربية)</label><input id="topic-title-ar" required dir="rtl">
+                        <label for="topic-description-en">Description (English)</label><textarea id="topic-description-en" rows="2"></textarea>
+                        <label for="topic-description-fr">Description (français)</label><textarea id="topic-description-fr" rows="2"></textarea>
+                        <label for="topic-description-ar">الوصف (العربية)</label><textarea id="topic-description-ar" rows="2" dir="rtl"></textarea>
+                        <button class="btn btn-primary" type="submit" data-i18n="saveTopic">Save topic</button>
+                    </form>
+                </details>
+                <details class="admin-details">
+                    <summary data-i18n="manageQuestions">Manage questions</summary>
+                    <form id="question-form" class="stack-form">
+                        <label for="admin-quiz-select" data-i18n="topic">Topic</label>
+                        <select id="admin-quiz-select" required></select>
+                        <label for="question-id" data-i18n="questionId">Question ID (lowercase, use hyphens)</label>
+                        <input id="question-id" pattern="[a-z0-9]+(-[a-z0-9]+)*" required>
+                        <label for="question-type" data-i18n="questionType">Question type</label>
+                        <select id="question-type"><option value="multiple-choice">Multiple choice</option><option value="fill-blank">Fill in the blank</option></select>
+                        <label for="question-difficulty" data-i18n="difficulty">Difficulty</label>
+                        <select id="question-difficulty"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+                        <label for="prompt-en">Question (English)</label><textarea id="prompt-en" rows="2" required></textarea>
+                        <label for="prompt-fr">Question (français)</label><textarea id="prompt-fr" rows="2" required></textarea>
+                        <label for="prompt-ar">السؤال (العربية)</label><textarea id="prompt-ar" rows="2" dir="rtl" required></textarea>
+                        <div id="choice-fields">
+                            <label for="options-en">Options in English (one per line)</label><textarea id="options-en" rows="4"></textarea>
+                            <label for="options-fr">Options en français (une par ligne)</label><textarea id="options-fr" rows="4"></textarea>
+                            <label for="options-ar">الخيارات بالعربية (خيار واحد في كل سطر)</label><textarea id="options-ar" rows="4" dir="rtl"></textarea>
+                            <label for="answer-index" data-i18n="correctOption">Correct option number (starting at 1)</label><input id="answer-index" type="number" min="1" max="4">
+                        </div>
+                        <div id="blank-fields" class="hidden">
+                            <label for="accepted-en">Accepted answers (English, one per line)</label><textarea id="accepted-en" rows="2"></textarea>
+                            <label for="accepted-fr">Réponses acceptées (français, une par ligne)</label><textarea id="accepted-fr" rows="2"></textarea>
+                            <label for="accepted-ar">الإجابات المقبولة (العربية، إجابة في كل سطر)</label><textarea id="accepted-ar" rows="2" dir="rtl"></textarea>
+                        </div>
+                        <label for="correct-en">Correct answer (English)</label><input id="correct-en" required>
+                        <label for="correct-fr">Bonne réponse (français)</label><input id="correct-fr" required>
+                        <label for="correct-ar">الإجابة الصحيحة (العربية)</label><input id="correct-ar" dir="rtl" required>
+                        <label for="explanation-en">Explanation (English)</label><textarea id="explanation-en" rows="2" required></textarea>
+                        <label for="explanation-fr">Explication (français)</label><textarea id="explanation-fr" rows="2" required></textarea>
+                        <label for="explanation-ar">الشرح (العربية)</label><textarea id="explanation-ar" rows="2" dir="rtl" required></textarea>
+                        <label for="question-order" data-i18n="displayOrder">Display order</label><input id="question-order" type="number" min="0" value="0">
+                        <div class="admin-form-actions">
+                            <button id="save-question-btn" class="btn btn-primary" type="submit" data-i18n="addQuestion">Add question</button>
+                            <button id="cancel-edit-btn" class="btn btn-quiet hidden" type="button" data-i18n="cancelEdit">Cancel edit</button>
+                        </div>
+                    </form>
+                    <h3 data-i18n="existingQuestions">Existing questions</h3>
+                    <ul id="admin-question-list" class="admin-question-list"></ul>
+                </details>
+                <p id="admin-message" class="notice hidden" role="status" aria-live="polite"></p>
+            </section>
+        </section>
+
+        <section id="feedback-card" class="card" aria-labelledby="feedback-title">
+            <h2 id="feedback-title" data-i18n="feedbackTitle">Help us improve</h2>
+            <p data-i18n="feedbackIntro">Share feedback about learning web development with this app.</p>
+            <p class="privacy-note" data-i18n="feedbackPrivacy">Feedback is visible to administrators. If you are signed in, it may be associated with your account. Do not include sensitive information.</p>
+            <form id="feedback-form" class="stack-form">
+                <label for="feedback-rating" data-i18n="rating">Rating</label>
+                <select id="feedback-rating" required>
+                    <option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+                </select>
+                <label for="feedback-message" data-i18n="feedbackMessage">Your feedback</label>
+                <textarea id="feedback-message" rows="4" minlength="10" maxlength="2000" required></textarea>
+                <button class="btn btn-primary" type="submit" data-i18n="sendFeedback">Send feedback</button>
+            </form>
+            <p id="feedback-status" class="notice hidden" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+    <footer class="app-footer">
+        <p data-i18n="audience">Made for students learning web development in Tunisia and beyond.</p>
+        <p>HTML · CSS · JavaScript and more .english. عربي · Français</p>
+    </footer>
+</body>
+</html>
